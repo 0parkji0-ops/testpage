@@ -1,0 +1,38 @@
+scripts:
+  - name: Run
+    command: |
+      & {
+        $root = (Get-Location).Path;
+        $server = New-Object System.Net.HttpListener;
+        $server.Prefixes.Add('http://localhost:8080/');
+        try {
+          $server.Start();
+          Write-Output 'Local: http://localhost:8080/index.html';
+          while ($server.IsListening) {
+            $context = $server.GetContext();
+            $response = $context.Response;
+            try {
+              $name = $context.Request.Url.AbsolutePath.TrimStart('/');
+              if ($name -eq '') { $name = 'index.html'; }
+              $types = @{ 'index.html' = 'text/html'; 'style.css' = 'text/css'; 'script.js' = 'text/javascript' };
+              $response.Headers.Add('X-Content-Type-Options', 'nosniff');
+              if ($context.Request.HttpMethod -notin @('GET', 'HEAD')) {
+                $response.StatusCode = 405;
+                $response.Headers.Add('Allow', 'GET, HEAD');
+              } elseif (-not $types.ContainsKey($name)) {
+                $response.StatusCode = 404;
+              } else {
+                $bytes = [System.IO.File]::ReadAllBytes((Join-Path $root $name));
+                $response.ContentType = $types[$name] + '; charset=utf-8';
+                $response.ContentLength64 = $bytes.Length;
+                if ($context.Request.HttpMethod -eq 'GET') {
+                  $response.OutputStream.Write($bytes, 0, $bytes.Length);
+                }
+              }
+            } finally { $response.Close(); }
+          }
+        } finally { $server.Close(); }
+      }
+
+server_ready_pattern: 'Local:\s+(http://localhost:8080/index\.html)'
+auto_open_in_browser: true

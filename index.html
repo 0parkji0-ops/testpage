@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#00765b">
+  <meta name="description" content="2026년 12월 12일, 마소 학교 축제의 남은 시간과 지금 진행 중인 행사를 확인하세요.">
+  <title>2026 마소 학교 축제</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#home">본문 바로가기</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home"><span aria-hidden="true">✳</span> 마소 축제</a>
+      <div class="header-controls">
+        <button class="theme-toggle" type="button" aria-label="다크 모드로 전환" hidden>
+          <span class="theme-icon" aria-hidden="true">☾</span> <span class="theme-label">다크 모드</span>
+        </button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
+          <span aria-hidden="true">☰</span> <span class="menu-label">메뉴 열기</span>
+        </button>
+      </div>
+      <nav class="site-nav" id="site-nav" aria-label="주 메뉴">
+        <a href="#home" aria-current="page">홈</a>
+        <button type="button" data-preparing>시간표</button>
+        <button type="button" data-preparing>부스 안내</button>
+        <button type="button" data-preparing>회차 시간표</button>
+        <button type="button" data-preparing>오시는 길</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home" tabindex="-1">
+    <section class="hero" aria-labelledby="festival-title">
+      <div class="hero-poster">
+        <h1 id="festival-title">
+          <span class="festival-year">2026</span>
+          <span>마소 학교</span>
+          <span>축제</span>
+        </h1>
+        <div class="poster-art" aria-hidden="true">
+          <span class="poster-spark spark-left">✦</span>
+          <svg class="flower-friend" viewBox="0 0 300 310" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M117 210 101 271M172 210l17 61M105 267c-25-5-40 6-41 17h48l6-15M184 267c25-5 40 6 41 17h-48l-6-15" fill="var(--paper)"/>
+              <path d="M93 175c-26 19-42 10-49-13m-1 0-3-14m4 14-14-7m14 7-13 5M205 174c28 3 44-17 42-41m0 0-6-12m6 12 10-10m-10 10 14 1"/>
+              <path d="M119 89c-24-51 47-69 61-22 43-29 81 25 41 53 53 19 35 81-10 77 4 53-62 67-79 21-41 30-81-22-47-55-51-14-33-74 14-70Z" fill="var(--paper)"/>
+              <circle cx="151" cy="151" r="48" fill="var(--paper)"/>
+              <path d="M131 141v9m39-9v9"/>
+              <path d="M135 168q16 19 32 0"/>
+              <path d="m32 77 0-17m-8 8h16M250 220v18m-9-9h18" stroke-width="3"/>
+            </g>
+            <g fill="var(--orange)">
+              <ellipse cx="119" cy="159" rx="7" ry="4"/>
+              <ellipse cx="184" cy="159" rx="7" ry="4"/>
+            </g>
+          </svg>
+          <span class="poster-spark spark-right">✳</span>
+        </div>
+      </div>
+      <p class="festival-date">
+        <time datetime="2026-12-12T10:00:00+09:00">2026. 12. 12.(토) 10:00</time><span>~</span><time datetime="2026-12-12T15:00:00+09:00">15:00</time>
+      </p>
+      <div class="countdown-panel">
+        <p id="festival-status" role="status" aria-live="polite">행사 시작까지</p>
+        <dl class="countdown" id="countdown" aria-label="행사 시작까지 남은 시간" hidden>
+          <div><dt>일</dt><dd id="days">00</dd></div>
+          <div><dt>시</dt><dd id="hours">00</dd></div>
+          <div><dt>분</dt><dd id="minutes">00</dd></div>
+          <div><dt>초</dt><dd id="seconds">00</dd></div>
+        </dl>
+      </div>
+      <noscript><p class="noscript-message">남은 시간과 진행 중인 행사를 보려면 브라우저의 JavaScript를 켜주세요.</p></noscript>
+    </section>
+
+    <p class="current-event" id="current-event" role="status" aria-live="polite" hidden></p>
+
+    <section class="shortcuts" aria-labelledby="shortcuts-title">
+      <h2 id="shortcuts-title">메뉴 바로가기</h2>
+      <div class="shortcut-grid">
+        <button class="shortcut-card" type="button" data-preparing>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 7v5h4"/></svg></span><span>시간표</span><span class="card-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="shortcut-card" type="button" data-preparing>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 12h16M12 4v16"/></svg></span><span>부스 안내</span><span class="card-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="shortcut-card" type="button" data-preparing>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span><span>회차 시간표</span><span class="card-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="shortcut-card" type="button" data-preparing>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="6"/><path d="M12 3v5m0 8v5M3 12h5m8 0h5"/></svg></span><span>오시는 길</span><span class="card-arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </section>
+
+    <button class="apply-button" type="button" data-preparing>체험 신청하기 <span aria-hidden="true">→</span></button>
+  </main>
+</body>
+</html>
