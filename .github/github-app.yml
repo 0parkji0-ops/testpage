@@ -14,7 +14,7 @@ scripts:
             try {
               $name = $context.Request.Url.AbsolutePath.TrimStart('/');
               if ($name -eq '') { $name = 'index.html'; }
-              $types = @{ 'index.html' = 'text/html'; 'style.css' = 'text/css'; 'script.js' = 'text/javascript' };
+              $types = @{ 'index.html' = 'text/html'; 'schedule.html' = 'text/html'; 'booths.html' = 'text/html'; 'sessions.html' = 'text/html'; 'directions.html' = 'text/html'; 'style.css' = 'text/css'; 'script.js' = 'text/javascript' };
               $response.Headers.Add('X-Content-Type-Options', 'nosniff');
               if ($context.Request.HttpMethod -notin @('GET', 'HEAD')) {
                 $response.StatusCode = 405;

@@ -162,8 +162,10 @@ document.addEventListener("keydown", (event) => {
 
 desktopMenu.addEventListener("change", updateMenu);
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) updateFestival();
+  if (!document.hidden && status) updateFestival();
 });
 updateMenu();
-updateFestival();
-window.setInterval(updateFestival, 1000);
+if (status) {
+  updateFestival();
+  window.setInterval(updateFestival, 1000);
+}
